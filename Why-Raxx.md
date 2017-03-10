@@ -51,7 +51,7 @@ Functional purity can an academic consideration, certainly it is more important 
 However, the stateless nature of HTTP means that the pure transformation of request to responses is a good model.
 The reasonability of pure functions keeps the interface simple. For example testing Raxx servers is often incredibly simple.
 
-```
+```elixir
 test "The home page returns ok" do
   request = %{path: [], method: :GET}
   response = MyApp.handle_request(request, [])
