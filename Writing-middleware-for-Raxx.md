@@ -106,3 +106,26 @@ defmodule MyApp.Logger do
   end
 end
 ```
+
+Calls to defoverridable can be made multiple times, in essence stacking middleware.
+All the middleware included as part of Tokumei is implemented this way.
+The last middleware to be used is the last one that overrides the previous implementation.
+It is therefore the **first** to get called with the request.
+
+```elixir
+defmodule Tokumei do
+  defmacro __using__(_opts) do
+    quote do
+      # some other helpful modules ...
+
+      # middleware stack
+      use Tokumei.Routing
+      use Tokumei.Exceptions
+      use Tokumei.ContentLength
+      use Tokumei.CommonLogger
+      use Tokumei.MethodOverride
+      use Tokumei.Static
+    end
+  end
+end
+```
