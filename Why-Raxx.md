@@ -1,4 +1,4 @@
-Tokumei is for building applications on top of Raxx.
+[Tokumei](https://hexdocs.pm/tokumei/readme.html) is for building applications on top of [Raxx](https://github.com/crowdhailer/raxx).
 
 Why Raxx? In summary semantics, history, simplicity and purity (in that order).
 
@@ -59,8 +59,24 @@ test "The home page returns ok" do
 end
 ```
 
+## Drawbacks
 
+Where are the drawbacks?
+This simple answer is, anywhere the model of the world is inaccurate.
 
+In web applications our model normally breaks down for one of two reasons
+1. The request/response is too large to be considered a single unit for transformation.
+  i.e. A HD video as response or an upload of all your holiday photos as a request.
+2. A single request does not lead to a single response.
+  i.e. websockets and server sent events
 
-- large responses can now be generated in memory and optimisations for sending them can be arranged at a lower level
-- streaming is such a different concept it might make sense for a separate interface to exist for developing such endpoints.
+So how do we deal with the above shortcomings.
+
+First, it is worth checking if either of these is an issue at all for your application.
+- A restful JSON API has no concept of streaming an messages are not likely to be that large.
+- As server capability increases, larger responses can be handled in memory and optimisations for sending them can be arranged at a lower level
+
+Second, use the right tool for the right job. 
+- Do you really want massive uploads going through you application? [S3 allows for direct uploads](http://docs.aws.amazon.com/AmazonS3/latest/dev/UsingHTTPPOST.html)
+- Do you really want to serve huge images from your application? Use a CDN
+- Streaming is such a different concept it might make sense to develop with a [separate interface](https://github.com/elixir-lang/plug).
