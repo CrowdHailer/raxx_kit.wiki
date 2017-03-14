@@ -53,3 +53,6 @@ end
 
 - **+** Shorter
 - **-** barely DSL
+
+See this [issue](https://github.com/CrowdHailer/Tokumei/issues/1)
+see this [commit](https://github.com/CrowdHailer/Tokumei/commit/69f9d06c67515fdf323b625411a13bf54e9b94b5)
