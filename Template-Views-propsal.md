@@ -23,6 +23,8 @@ route ["users", id], request do
   UserView.render(user, request)
 end
 
+render is passed request so it can work out the correct response from the mime type
+
 route ["users"], request do
   # ...
   UsersView.render(users, request)
